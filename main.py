@@ -18,9 +18,7 @@ weather_params = {
     "lang": "ru"
 }
 
-print("=" * 50)
 print("ПОГОДА")
-print("=" * 50)
 
 weather_response = requests.get(weather_url, params=weather_params)
 
@@ -38,9 +36,8 @@ else:
 
 # 2. Вакансии
 
-print("\n" + "=" * 50)
-print("ВАКАНСИИ (HH.RU)")
-print("=" * 50)
+
+print ("ВАКАНСИИ (HH.RU)")
 
 hh_url = "https://api.hh.ru/vacancies"
 hh_params = {
