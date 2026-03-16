@@ -64,36 +64,3 @@ if hh_response.status_code == 200:
 else:
     print("Ошибка получения вакансий")
 
-# 3. генератор картинок
-
-def load_cat():
-    try:
-        url = "https://cataas.com/cat?timestamp=" + str(id(object()))
-        response = requests.get(url)
-        response.raise_for_status()
-
-        img_data = response.content
-        image = Image.open(BytesIO(img_data))
-        image = image.resize((400, 400))
-
-        photo = ImageTk.PhotoImage(image)
-
-        label.config(image=photo)
-        label.image = photo  # важно! иначе картинка пропадёт
-
-    except Exception as e:
-        print("Ошибка загрузки картинки:", e)
-
-# Окно
-root = tk.Tk()
-root.title("Генератор котиков")
-
-label = tk.Label(root)
-label.pack()
-
-button = tk.Button(root, text="Следующая картинка", command=load_cat)
-button.pack(pady=10)
-
-load_cat()
-
-root.mainloop()
